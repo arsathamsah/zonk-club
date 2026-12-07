@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <section class="login-screen" id="loginScreen">
@@ -42,7 +42,7 @@
       <section class="score-section" id="players">
         <div class="section-head"><div><div class="section-kicker">THE TABLE</div><h2>Scoreboard <span class="round-tag" id="roundLabel">ROUND 05</span></h2></div><button class="add-player" id="addPlayer"><span>＋</span> Add player</button></div>
         <div class="table-wrap"><table><thead><tr><th class="rank-heading">#</th><th>PLAYER</th><th>ROUNDS</th><th>LAST ROUND</th><th>TOTAL SCORE <span class="info-dot" title="Lower is better in this game">i</span></th><th class="status-heading">STATUS</th><th></th></tr></thead><tbody id="scoreRows"></tbody></table></div>
-        <div class="table-footer"><div class="legend"><span class="legend-star">✦</span> Lowest score wins <span class="legend-divider">·</span> <span class="legend-pip">●</span> Zonked last round</div><button class="history-link" id="showHistory">See all rounds <span>↗</span></button></div>
+        <div class="table-footer"><div class="legend"><span class="legend-star">✦</span> Highest score wins <span class="legend-divider">·</span> Negative scores are allowed</div><button class="history-link" id="showHistory">See all rounds <span>↗</span></button></div>
       </section>
 
       <section class="bottom-grid">
@@ -79,6 +79,6 @@
   <dialog id="userDialog" class="modal user-modal"><form method="dialog" id="userForm" novalidate><button type="button" class="modal-close" aria-label="Close">×</button><img class="user-dialog-logo" src="LOGO.jpeg" alt="Pura Pura Tennis × Zonk · Lawewu Court"><div class="section-kicker">CLUB MEMBERS</div><h2>User access</h2><p>Set a username and password, then choose what this user can do.</p><div id="userList" class="user-list"></div><label for="newUsername">NEW USERNAME</label><input id="newUsername" maxlength="24" autocomplete="off" placeholder="e.g. dilla" required><label for="newPassword">SET PASSWORD</label><input id="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required><fieldset class="permission-fieldset"><legend>ACCESS PERMISSIONS</legend><label><input type="checkbox" name="permission" value="viewScores" checked> View scoreboard and game history</label><label><input type="checkbox" name="permission" value="enterScores" checked> Enter and save round scores</label><label><input type="checkbox" name="permission" value="managePlayers"> Add or remove players</label><label><input type="checkbox" name="permission" value="manageGames"> Start or reset games</label><label><input type="checkbox" name="permission" value="manageUsers"> Create other user accounts</label></fieldset><div class="modal-actions"><button class="cancel-button" value="cancel">Close</button><button class="submit-round" value="default">Create user <span>→</span></button></div><div id="generatedCredentials" class="generated-credentials" aria-live="polite"></div></form></dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
