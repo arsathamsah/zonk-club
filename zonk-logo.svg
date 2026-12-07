@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="56" viewBox="0 0 246 56" role="img" aria-labelledby="title desc">
+  <title id="title">Zonk Club · Lawewu</title>
+  <desc id="desc">A white Z and yellow spark in a teal rounded square, next to the ZONK wordmark and CLUB · LAWEWU tagline.</desc>
+  <rect x="0" y="5" width="47" height="47" rx="13" fill="#087f83"/>
+  <path d="M14 17h17v4L20 34h12v5H13v-4l11-13h-10z" fill="#fff"/>
+  <path d="M37 11l1.8 4.7L44 17l-5.2 1.5L37 23l-1.6-4.5L30 17l5.4-1.3z" fill="#f2c957"/>
+  <text x="59" y="29" fill="#172b35" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" letter-spacing="2.4">ZONK</text>
+  <text x="60" y="45" fill="#087f83" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.15">CLUB · LAWEWU</text>
+</svg>

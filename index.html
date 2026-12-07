@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#087f83" />
+  <title>Zonk Club — Remi scorekeeper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=13" />
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-brand-panel"><img src="LOGO.jpeg" alt="Pura Pura Tennis × Zonk · Lawewu Court"><div class="login-tagline">THE REMI TABLE, READY WHEN YOU ARE <span>✳</span></div><div class="login-court-art"><span>♠</span><span>♥</span><span>✳</span></div></div>
+    <div class="login-form-panel"><div class="login-form-wrap"><div class="eyebrow"><span class="sunburst">✳</span> WELCOME TO THE CLUB</div><h1>Good games start <em>here.</em></h1><p class="login-intro">Sign in to keep the table moving.</p><form id="loginForm"><label for="loginUsername">USERNAME</label><input id="loginUsername" autocomplete="username" placeholder="Your username" required><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required><button class="submit-round login-submit" type="submit">Sign in <span>→</span></button><div class="login-error" id="loginError"></div></form><div class="login-foot">A LITTLE FRIENDLY COMPETITION, COURTESY OF LAWEWU COURT<br><span>Ver 001, Dev by Arsat Hamsah, User Interface by Unee</span></div></div></div>
+  </section>
+  <div class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Zonk Club · Lawewu home">
+        <img src="LOGO.jpeg?v=3" alt="Pura Pura Tennis × Zonk · Lawewu Court" />
+      </a>
+      <div class="side-label">YOUR CLUB</div>
+      <nav class="nav-list">
+        <a class="nav-item active" href="#game"><span class="nav-ico">▦</span> Scoreboard <span class="nav-dot"></span></a>
+        <a class="nav-item" href="#players" id="playersNav"><span class="nav-ico">♙</span> Players</a>
+        <a class="nav-item" href="#history"><span class="nav-ico">◷</span> Game history</a>
+        <a class="nav-item guide-nav" href="#guide" id="guideNav"><span class="nav-ico">✦</span> Zonk Guide</a>
+        <button class="nav-item access-nav" id="userAccess"><span class="nav-ico access-icon">♙</span> Add user</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile"><div class="avatar admin">A</div><div class="profile-copy"><b>Game host</b><span>Lawewu Court</span></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="game">
+      <header class="topbar"><div class="crumb"><span>YOUR CLUB</span><b>/</b><strong>Scoreboard</strong></div><div class="top-right"><span class="live-pill"><i></i> TABLE IS LIVE</span><button class="help-button" title="How Zonk scoring works">?</button><button class="logout-button" id="logoutButton">Sign out</button></div></header>
+      <section class="page-heading"><div><div class="eyebrow"><span class="sunburst">✳</span> THE REMI TABLE</div><h1>Let’s play <em>Zonk.</em></h1><p class="subheading">Keep the score. Keep the banter. Let the table decide.</p></div><button class="new-game" id="newGame"><span>＋</span> New game</button></section>
+
+      <section class="game-banner"><div class="banner-text"><div class="banner-kicker"><span class="banner-spark">✳</span> CURRENT GAME <span class="banner-sep">/</span> <span id="gameDate">MONDAY, 7 DEC</span></div><h2>Remi night <span class="hand">♠</span></h2><div class="banner-meta"><span class="meta-chip"><span>♙</span> <b id="playerCount">4 players</b></span><span class="meta-chip"><span>◷</span> Started 8:42 PM</span></div></div><div class="banner-ornament"><span class="orb orb-a">✦</span><span class="orb orb-b">✳</span><span class="orb orb-c">✦</span><div class="playing-card"><span>7</span><b>♥</b><small>♥</small></div><div class="playing-card card-back"><span>Q</span><b>♠</b><small>♠</small></div><div class="banner-circle"></div></div><div class="banner-index">01 <span>—</span> IN PROGRESS</div></section>
+
+      <section class="score-section" id="players">
+        <div class="section-head"><div><div class="section-kicker">THE TABLE</div><h2>Scoreboard <span class="round-tag" id="roundLabel">ROUND 05</span></h2></div><button class="add-player" id="addPlayer"><span>＋</span> Add player</button></div>
+        <div class="table-wrap"><table><thead><tr><th class="rank-heading">#</th><th>PLAYER</th><th>ROUNDS</th><th>LAST ROUND</th><th>TOTAL SCORE <span class="info-dot" title="Lower is better in this game">i</span></th><th class="status-heading">STATUS</th><th></th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+        <div class="table-footer"><div class="legend"><span class="legend-star">✦</span> Lowest score wins <span class="legend-divider">·</span> <span class="legend-pip">●</span> Zonked last round</div><button class="history-link" id="showHistory">See all rounds <span>↗</span></button></div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="round-card" id="round-card"><div class="card-top"><div><div class="section-kicker">KEEP IT MOVING</div><h3>Log a round <span class="round-number" id="nextRound">06</span></h3></div><div class="card-game-icon">♧</div></div><p class="card-instruction">Add each player’s points. <b>Lowest score takes the round.</b></p><div class="round-inputs" id="roundInputs"></div><div class="round-actions"><button class="round-hint" id="scoreHint"><span>✳</span> How scoring works</button><button class="submit-round" id="submitRound">Save round <span>→</span></button></div><div class="inline-hint" id="inlineHint">Enter each player’s points. Lowest round score gets the win ✦</div></article>
+        <article class="standings-card"><div class="standings-head"><div><div class="section-kicker">THE LEADERBOARD</div><h3>Who’s on top? <span class="trophy">✳</span></h3></div><button class="standings-menu" id="standingsMenu">···</button></div><div class="podium" id="podium"></div><div class="standings-list" id="standingsList"></div><div class="standings-foot"><span>LOWEST SCORE IS LEADING</span><span>VIEW ALL <b>↗</b></span></div></article>
+      </section>
+      <section class="guide-page" id="guidePage" hidden>
+        <div class="guide-hero"><div class="guide-hero-copy"><div class="eyebrow"><span class="sunburst">✳</span> YOUR QUICK-START GUIDE</div><h1>Know the play.<br><em>Own the table.</em></h1><p>A quick visual guide to the Lawewu Court Zonk rules. Keep it handy between hands.</p><button class="guide-start" id="backToGame">Back to the game <span>→</span></button></div><div class="guide-art" aria-hidden="true"><div class="guide-orbit"></div><div class="guide-card guide-card-one"><b>6</b><span>♥</span><small>♥</small></div><div class="guide-card guide-card-two"><b>J</b><span>♠</span><small>♠</small></div><div class="guide-ball">✳</div><div class="guide-art-caption">PLAY YOUR HAND<br>MAKE IT COUNT</div></div><div class="guide-hero-foot">LAWEWU COURT <span>·</span> REMI NIGHT RULES</div></div>
+        <div class="guide-intro"><div><div class="section-kicker">THE RULES AT A GLANCE</div><h2>Four things to know</h2></div><p>Play your cards, watch your hand total, and keep track of points each round.</p></div>
+        <div class="guide-rules-grid">
+          <article class="guide-rule rule-players"><div class="rule-top"><span class="rule-number">01</span><span class="rule-illustration players-illustration"><i>♙</i><i>♙</i><i>♙</i></span></div><h3>Gather your players</h3><p>A Zonk game can have <b>up to 6 players</b> at the table.</p><div class="rule-callout">MAXIMUM <strong>6</strong> PLAYERS</div></article>
+          <article class="guide-rule rule-ranking"><div class="rule-top"><span class="rule-number">02</span><span class="rule-illustration rank-illustration"><i>1</i><i>2</i><i>3</i></span></div><h3>Score by finishing place</h3><p>At the end of a round, award points by player rank:</p><div class="rank-points"><span><b>1st</b><strong>6</strong></span><span><b>2nd</b><strong>5</strong></span><span><b>3rd</b><strong>4</strong></span><span><b>4th</b><strong>3</strong></span><span><b>5th</b><strong>2</strong></span><span><b>6th</b><strong>1</strong></span></div><small class="points-caption">POINTS AWARDED</small></article>
+          <article class="guide-rule rule-jokers"><div class="rule-top"><span class="rule-number">03</span><span class="rule-illustration joker-illustration"><span>JOKER</span><b>★</b><span>JOKER</span></span></div><h3>Dead cards &amp; jokers</h3><p>If your cards are dead or cannot be played, apply the deduction below:</p><div class="joker-list"><span>1 joker <b>−2 pts</b></span><span>2 jokers <b>−3 pts</b></span><span>3 jokers <b>−4 pts</b></span><span>No jokers <b>−1 pt</b></span></div><small class="rule-caveat">A minus score is possible when jokers are in your hand.</small></article>
+          <article class="guide-rule rule-hand"><div class="rule-top"><span class="rule-number">04</span><span class="rule-illustration hand-illustration"><span>20</span><i>♥</i><span>25</span></span></div><h3>Keep your hand in range</h3><p>At the end of the game, a hand total within the <b>20–25 point range</b> can earn a winning point. The lowest qualifying hand wins; totals above 25 earn no points.</p><div class="rule-callout range-callout">20 <span>—</span> 25 <strong>QUALIFYING RANGE</strong></div></article>
+          <article class="guide-rule rule-zonk"><div class="rule-top"><span class="rule-number">05</span><span class="rule-illustration zonk-illustration"><b>Z</b><span>✦</span></span></div><h3>Go Zonk!</h3><p>Use all the cards in your hand and go Zonk to receive <b>8 points</b>.</p><div class="rule-callout zonk-callout"><strong>+8</strong> ZONK BONUS</div></article>
+        </div>
+        <div class="guide-finish"><span class="finish-star">✳</span><div><b>That’s the game!</b><p>Play fair, keep score, and enjoy the game.</p></div><span class="finish-cards">♥　♠　♦　♣</span></div>
+        <p class="guide-note">Rule note: “20–25” is shown as a qualifying hand-total range based on your description. Please confirm whether the range is inclusive and whether points are awarded by rank within that range.</p>
+      </section>
+      <section class="players-page" id="playersPage" hidden>
+        <div class="players-hero"><div><div class="eyebrow"><span class="sunburst">✳</span> THE REMI TABLE</div><h1>Meet the <em>contenders.</em></h1><p>Every point counts. Who’s taking the crown?</p></div><div class="players-hero-art"><span>♠</span><b>✳</b><span>♥</span></div></div>
+        <div class="players-page-heading"><div><div class="section-kicker">CURRENT GAME · LIVE STANDINGS</div><h2>Leaderboard</h2></div><span class="players-count" id="playersPageCount">8 PLAYERS</span></div>
+        <div class="big-podium" id="bigPodium"></div>
+        <div class="players-full-list"><div class="players-list-heading"><span>RANK & PLAYER</span><span>ROUNDS</span><span>LAST ROUND</span><span>TOTAL POINTS</span><span>STATUS</span></div><div id="playersFullList"></div></div>
+        <button class="back-game-button" id="playersBack">← Back to scoreboard</button>
+      </section>
+      <footer class="footer"><span>© ZONK CLUB · A LAWEWU COURT ORIGINAL</span><span>MADE FOR YOUR NEXT REMI NIGHT <b>✳</b></span></footer>
+    </main>
+  </div>
+  <dialog id="playerDialog" class="modal"><form method="dialog" id="playerForm"><button class="modal-close" aria-label="Close">×</button><div class="section-kicker">GROW THE TABLE</div><h2>Add a player</h2><p>Who’s joining this game?</p><label for="playerName">PLAYER NAME</label><input id="playerName" maxlength="20" placeholder="e.g. Ayu" autocomplete="off" required /><div class="modal-actions"><button class="cancel-button" value="cancel">Cancel</button><button class="submit-round" value="default">Add player <span>→</span></button></div></form></dialog>
+  <dialog id="historyDialog" class="modal history-modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button><div class="section-kicker">THE GAME SO FAR</div><h2>Round history</h2><div id="historyContent"></div><div class="modal-actions"><button class="submit-round" value="default">Back to the table <span>→</span></button></div></form></dialog>
+  <dialog id="scoringDialog" class="modal scoring-modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button><div class="section-kicker">THE REMI TABLE</div><h2>How scoring works</h2><p class="rules-intro">Each round adds points to a player’s running total. The player with the lowest total is leading.</p><div class="rule-block"><h3>1 · Finish order</h3><p>Players score points based on their finishing position:</p><div class="points-grid"><span>1st <b>6 pts</b></span><span>2nd <b>5 pts</b></span><span>3rd <b>4 pts</b></span><span>4th <b>3 pts</b></span><span>5th <b>2 pts</b></span><span>6th <b>1 pt</b></span></div></div><div class="rule-block"><h3>2 · Cards left in hand</h3><p>If a player’s cards are dead or cannot be played, apply the deduction based on the jokers they hold:</p><ul><li>1 joker: <b>−2 points</b></li><li>2 jokers: <b>−3 points</b></li><li>3 jokers: <b>−4 points</b></li><li>No jokers: <b>−1 point</b></li></ul></div><div class="rule-block zonk-rule"><h3>3 · Zonk</h3><p>A player who gets rid of all the cards in their hand (goes Zonk) receives <b>8 points</b>.</p></div><p class="rules-note">Enter each player’s final round score in the boxes. The app adds it to their running total.</p><div class="modal-actions"><button class="submit-round" value="default">Got it <span>→</span></button></div></form></dialog>
+  <dialog id="confirmDialog" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button><div class="section-kicker">FRESH DEAL</div><h2>Start a new game?</h2><p>Save your current game in history and reset the table.</p><div class="modal-actions"><button class="cancel-button" value="cancel">Keep playing</button><button id="confirmNewGame" class="submit-round" value="default">New game <span>→</span></button></div></form></dialog>
+  <dialog id="userDialog" class="modal user-modal"><form method="dialog" id="userForm" novalidate><button type="button" class="modal-close" aria-label="Close">×</button><img class="user-dialog-logo" src="LOGO.jpeg" alt="Pura Pura Tennis × Zonk · Lawewu Court"><div class="section-kicker">CLUB MEMBERS</div><h2>User access</h2><p>Set a username and password, then choose what this user can do.</p><div id="userList" class="user-list"></div><label for="newUsername">NEW USERNAME</label><input id="newUsername" maxlength="24" autocomplete="off" placeholder="e.g. dilla" required><label for="newPassword">SET PASSWORD</label><input id="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required><fieldset class="permission-fieldset"><legend>ACCESS PERMISSIONS</legend><label><input type="checkbox" name="permission" value="viewScores" checked> View scoreboard and game history</label><label><input type="checkbox" name="permission" value="enterScores" checked> Enter and save round scores</label><label><input type="checkbox" name="permission" value="managePlayers"> Add or remove players</label><label><input type="checkbox" name="permission" value="manageGames"> Start or reset games</label><label><input type="checkbox" name="permission" value="manageUsers"> Create other user accounts</label></fieldset><div class="modal-actions"><button class="cancel-button" value="cancel">Close</button><button class="submit-round" value="default">Create user <span>→</span></button></div><div id="generatedCredentials" class="generated-credentials" aria-live="polite"></div></form></dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>
