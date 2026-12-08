@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <section class="login-screen" id="loginScreen">
@@ -26,7 +26,7 @@
         <a class="nav-item" href="#players" id="playersNav"><span class="nav-ico">♙</span> Players</a>
         <a class="nav-item" href="#history"><span class="nav-ico">◷</span> Game history</a>
         <a class="nav-item guide-nav" href="#guide" id="guideNav"><span class="nav-ico">✦</span> Zonk Guide</a>
-        <button class="nav-item access-nav" id="userAccess"><span class="nav-ico access-icon">♙</span> Add user</button>
+        <button class="nav-item access-nav" id="userAccess" hidden><span class="nav-ico access-icon">♙</span> Add user</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="profile"><div class="avatar admin">A</div><div class="profile-copy"><b>Game host</b><span>Lawewu Court</span></div><span class="more">···</span></div>
@@ -79,6 +79,6 @@
   <dialog id="userDialog" class="modal user-modal"><form method="dialog" id="userForm" novalidate><button type="button" class="modal-close" aria-label="Close">×</button><img class="user-dialog-logo" src="LOGO.jpeg" alt="Pura Pura Tennis × Zonk · Lawewu Court"><div class="section-kicker">CLUB MEMBERS</div><h2>User access</h2><p>Set a username and password, then choose what this user can do.</p><div id="userList" class="user-list"></div><label for="newUsername">NEW USERNAME</label><input id="newUsername" maxlength="24" autocomplete="off" placeholder="e.g. dilla" required><label for="newPassword">SET PASSWORD</label><input id="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required><fieldset class="permission-fieldset"><legend>ACCESS PERMISSIONS</legend><label><input type="checkbox" name="permission" value="viewScores" checked> View scoreboard and game history</label><label><input type="checkbox" name="permission" value="enterScores" checked> Enter and save round scores</label><label><input type="checkbox" name="permission" value="managePlayers"> Add or remove players</label><label><input type="checkbox" name="permission" value="manageGames"> Start or reset games</label><label><input type="checkbox" name="permission" value="manageUsers"> Create other user accounts</label></fieldset><div class="modal-actions"><button class="cancel-button" value="cancel">Close</button><button class="submit-round" value="default">Create user <span>→</span></button></div><div id="generatedCredentials" class="generated-credentials" aria-live="polite"></div></form></dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>
